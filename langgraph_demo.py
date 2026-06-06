@@ -17,7 +17,7 @@ from langchain_chroma import Chroma
 from langchain_huggingface import HuggingFaceEmbeddings
 
 from langchain_community.tools import DuckDuckGoSearchRun
-
+from langsmith import traceable
 
 # ==================================================
 # Setup
@@ -182,7 +182,7 @@ class GraphState(TypedDict):
 # ==================================================
 # Router Node
 # ==================================================
-
+@traceable(name="Router Node")
 def router_node(state):
 
     question = state["question"]
@@ -210,7 +210,7 @@ def router_node(state):
 # ==================================================
 # PDF Node
 # ==================================================
-
+@traceable(name="PDF Node")
 def pdf_node(state):
 
     print("[PDF Node]")
@@ -229,7 +229,7 @@ def pdf_node(state):
 # ==================================================
 # Web Node
 # ==================================================
-
+@traceable(name="Web Node")
 def web_node(state):
 
     print("[Web Node]")
@@ -247,7 +247,7 @@ def web_node(state):
 # ==================================================
 # Both Node
 # ==================================================
-
+@traceable(name="Both Node")
 def both_node(state):
 
     print("[Both Node]")
@@ -283,6 +283,7 @@ WEB RESULTS:
 # ==================================================
 # Router Decision
 # ==================================================
+@traceable(name="Answer Node")
 def answer_node(state):
 
     print("[Answer Node]")
